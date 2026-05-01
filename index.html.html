@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan David Guerrero — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #e8e0d0;
+    --accent2: #b8a88a;
+    --text: #d4cfc7;
+    --text-dim: #7a7570;
+    --white: #f0ece4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; position: relative; }
+
+  /* ─── HEADER ─── */
+  .header {
+    padding: 60px 60px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 320px; height: 320px; border: 1px solid #1e1e1e; border-radius: 50%; pointer-events: none;
+  }
+  .header::after {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 220px; height: 220px; border: 1px solid #1a1a1a; border-radius: 50%; pointer-events: none;
+  }
+  .label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--accent2); text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 52px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.0; color: var(--white); margin-bottom: 6px; }
+  h1 .h1-last { font-weight: 300; display: block; }
+  .title-line { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+  /* ─── BIO ─── */
+  .bio { padding: 30px 60px; border-bottom: 1px solid var(--border); }
+  .bio p { font-size: 13.5px; color: var(--text); max-width: 700px; font-weight: 300; line-height: 1.8; }
+
+  /* ─── SCREEN LAYOUT ─── */
+  .body-grid { display: grid; grid-template-columns: 220px 1fr; }
+  .sidebar { padding: 40px 30px; border-right: 1px solid var(--border); background: var(--surface); }
+  .main { padding: 40px 50px; background: var(--bg); }
+
+  /* ─── SHARED COMPONENTS ─── */
+  .section-title { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .sidebar-section { margin-bottom: 36px; }
+  .contact-item { display: flex; flex-direction: column; margin-bottom: 12px; }
+  .contact-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 2px; }
+  .contact-value { font-size: 12px; color: var(--accent); word-break: break-all; }
+  .contact-value a { color: var(--accent); text-decoration: none; }
+  .contact-value a:hover { color: var(--white); }
+  .ref-item { margin-bottom: 14px; }
+  .ref-name { font-weight: 600; font-size: 12px; color: var(--white); }
+  .ref-role { font-size: 11px; color: var(--text-dim); font-style: italic; line-height: 1.4; }
+  .ref-phone { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent2); margin-top: 2px; }
+  .main-section { margin-bottom: 38px; }
+  .entry { display: grid; grid-template-columns: 90px 1fr; gap: 16px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #161616; }
+  .entry:last-child { border-bottom: none; margin-bottom: 0; }
+  .entry-year { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text-dim); padding-top: 2px; letter-spacing: 0.05em; }
+  .entry-title { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.4; }
+  .entry-sub { font-size: 12px; color: var(--text-dim); font-style: italic; }
+  .entry-desc { font-size: 12.5px; color: var(--text); margin-top: 3px; font-weight: 300; }
+  .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .rec-item { font-size: 12px; color: var(--text); padding-left: 12px; position: relative; line-height: 1.5; }
+  .rec-item::before { content: '—'; position: absolute; left: 0; color: var(--accent2); font-family: 'Space Mono', monospace; font-size: 10px; }
+  .group-item { margin-bottom: 8px; padding-left: 12px; position: relative; font-size: 12.5px; }
+  .group-item::before { content: '◦'; position: absolute; left: 0; color: var(--accent2); }
+  .group-item strong { color: var(--white); font-weight: 600; }
+  .group-item span { color: var(--text-dim); font-size: 11.5px; font-style: italic; }
+  .footer { padding: 20px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-left, .footer-right { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 0.2em; }
+
+  /* Print version hidden on screen */
+  .print-only { display: none; }
+
+  /* ─── PRINT ─── */
+  @page { margin: 18mm 15mm; }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #0a0a0a !important; }
+    .page { background: #0a0a0a !important; max-width: 100%; }
+
+    .screen-only { display: none !important; }
+    .print-only { display: block !important; }
+
+    .print-sidebar {
+      background: #111111 !important;
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 24px;
+      padding: 24px 40px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .print-main {
+      padding: 30px 40px;
+      background: #0a0a0a !important;
+    }
+
+    .print-main .main-section { margin-bottom: 26px; break-inside: avoid; page-break-inside: avoid; }
+    .print-main .entry { break-inside: avoid; page-break-inside: avoid; }
+    .print-main .rec-grid { break-inside: avoid; page-break-inside: avoid; }
+    .print-main .group-item { break-inside: avoid; page-break-inside: avoid; }
+
+    .header { padding: 40px 40px 28px; }
+    .bio { padding: 20px 40px; }
+    .footer { padding: 16px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="label">Hoja de Vida — 2026</div>
+    <h1>Juan David<span class="h1-last">Guerrero</span></h1>
+    <div class="title-line">Músico intérprete · Producción musical · Gestión de proyectos · Performance audiovisual · Live coding</div>
+  </div>
+
+  <!-- BIO -->
+  <div class="bio">
+    <p>
+      Músico intérprete de guitarra y medios electrónicos con amplia experiencia en <strong>creación, estructuración y gestión de proyectos artísticos y culturales</strong>. Egresado laureado de la Facultad de Artes ASAB de la Universidad Distrital Francisco José de Caldas; candidato a la maestría en Artes Plásticas, Electrónicas y del Tiempo en la Universidad de Los Andes (en curso). Co-director de <strong>Bogotana Records</strong>, co-fundador del festival <strong>Live Acts Bogotá</strong> y del <strong>Laboratorio Sonoro Experimental</strong> — colectivo de talleres y experiencias creativas para jóvenes y adultos. Maneja <strong>producción musical con software y hardware</strong> (DAWs, síntesis analógica y modular) y <strong>distribución en plataformas digitales</strong> (Bandcamp, Spotify, entre otras).
+
+      Como solista integra diseño sonoro, música mixta, electrónica experimental, live coding e <strong>improvisación</strong> en <strong>performances audiovisuales</strong> que articulan sonido e imagen en tiempo real.
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════ -->
+  <!-- SCREEN VERSION                -->
+  <!-- ══════════════════════════════ -->
+  <div class="body-grid screen-only">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="section-title">Contacto</div>
+        <div class="contact-item"><span class="contact-label">Teléfono</span><span class="contact-value">+57 (318) 326-9095</span></div>
+        <div class="contact-item"><span class="contact-label">Email</span><span class="contact-value"><a href="mailto:juan4.guerrero24@gmail.com">juan4.guerrero24@gmail.com</a></span></div>
+        <div class="contact-item"><span class="contact-label">Ubicación</span><span class="contact-value">Cll 26b #3a-45, Bogotá</span></div>
+        <div class="contact-item"><span class="contact-label">Instagram</span><span class="contact-value"><a href="https://instagram.com/juan_david_guerrero">@juan_david_guerrero</a></span></div>
+        <div class="contact-item"><span class="contact-label">Portafolio</span><span class="contact-value"><a href="https://www.canva.com/design/DAFv-qLKYVY/FhnKbPjzmuiNHJdgKaO2RA/view" target="_blank">Ver portafolio</a></span></div>
+        <div class="contact-item"><span class="contact-label">Soportes</span><span class="contact-value"><a href="https://drive.google.com/drive/u/2/folders/1hNdG-omidSj4HH6re-H9npZulwQPKctQ" target="_blank">Google Drive</a></span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-title">Proyectos & Redes</div>
+        <div class="contact-item"><span class="contact-label">Sello</span><span class="contact-value"><a href="https://instagram.com/bogotana_records">@bogotana_records</a></span></div>
+        <div class="contact-item"><span class="contact-label">Bandcamp</span><span class="contact-value"><a href="https://bogotana.bandcamp.com/" target="_blank">bogotana.bandcamp.com</a></span></div>
+        <div class="contact-item"><span class="contact-label">Festival</span><span class="contact-value"><a href="https://instagram.com/liveactsbogota">@liveactsbogota</a></span></div>
+        <div class="contact-item"><span class="contact-label">Colectivo</span><span class="contact-value"><a href="https://instagram.com/lab.sonoro.experimental">@lab.sonoro.experimental</a></span></div>
+        <div class="contact-item"><span class="contact-label">Ensamble</span><span class="contact-value"><a href="https://instagram.com/resonanciacromatica">@resonanciacromatica</a></span></div>
+        <div class="contact-item"><span class="contact-label">Dúo</span><span class="contact-value"><a href="https://instagram.com/lhdrduo">@lhdrduo</a></span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-title">Referencias</div>
+        <div class="ref-item"><div class="ref-name">Isaac Guerrero</div><div class="ref-role">Country Manager Andean Region · The Orchard</div><div class="ref-phone">(320) 892-4630</div></div>
+        <div class="ref-item"><div class="ref-name">Beatriz Camargo</div><div class="ref-role">Directora de teatro y dramaturga</div><div class="ref-phone">(321) 232-3412</div></div>
+        <div class="ref-item"><div class="ref-name">Renzo Rospigliosi</div><div class="ref-role">Artista intermedial</div><div class="ref-phone">(300) 301-1919</div></div>
+        <div class="ref-item"><div class="ref-name">Hernán Darío Guzmán</div><div class="ref-role">Músico intérprete y compositor</div><div class="ref-phone">(311) 842-8579</div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-section">
+        <div class="section-title">Educación</div>
+        <div class="entry"><div class="entry-year">2023–<br>en curso</div><div class="entry-content"><div class="entry-title">Maestría en Artes Plásticas, Electrónicas y del Tiempo <em style="font-weight:300;color:var(--text-dim)">(en curso)</em></div><div class="entry-sub">Universidad de Los Andes · Bogotá</div></div></div>
+        <div class="entry"><div class="entry-year">2017–2023</div><div class="entry-content"><div class="entry-title">Pregrado en Artes Musicales — Guitarra Acústica</div><div class="entry-sub">Universidad Distrital Francisco José de Caldas, Facultad de Artes ASAB · <em>Egresado Laureado</em></div><div class="entry-desc">Tesis: <em>"Cae en legumbres y las flojas fibras del cerebro"</em> — aproximación a rudimentos interpretativos en repertorio contemporáneo para guitarra acústica y medios electrónicos.</div></div></div>
+        <div class="entry"><div class="entry-year">–2016</div><div class="entry-content"><div class="entry-title">Bachiller Técnico en Sistemas</div><div class="entry-sub">I.E.T.A. Antonio Nariño · Villa de Leyva, Boyacá</div></div></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Experiencia Laboral, Gestión & Creación</div>
+        <div class="entry"><div class="entry-year">2024–<br>presente</div><div class="entry-content"><div class="entry-title">Co-Director — Bogotana Records</div><div class="entry-desc">Gestión editorial, curaduría y producción del sello discográfico independiente. Coordinación de lanzamientos, comunicaciones y relaciones con artistas. Manejo de distribución en plataformas digitales (Bandcamp, Spotify, entre otras).</div></div></div>
+        <div class="entry"><div class="entry-year">2026–<br>presente</div><div class="entry-content"><div class="entry-title">Co-Fundador & Productor — Live Acts Bogotá</div><div class="entry-desc">Organización y producción del festival de live acts. Coordinación de artistas, logística de escena y comunicación del evento.</div></div></div>
+        <div class="entry"><div class="entry-year">2022–<br>presente</div><div class="entry-content"><div class="entry-title">Artista Creador — Proyectos de Creación Artística</div><div class="entry-desc">Desarrollo de proyectos propios y colaborativos de performance audiovisual solista, música mixta, diseño sonoro e instalación. Incluye participaciones en festivales nacionales e internacionales, becas de creación y circulación.</div></div></div>
+        <div class="entry"><div class="entry-year">En curso</div><div class="entry-content"><div class="entry-title">Clases personalizadas de música</div><div class="entry-desc">Interpretación en guitarra acústica, gramática y armonía musical.</div></div></div>
+        <div class="entry"><div class="entry-year">2022–2023</div><div class="entry-content"><div class="entry-title">Practicante — Profesor de Guitarra</div><div class="entry-sub">Universidad Distrital ASAB — Semestre de nivelación, Proyecto Curricular de Artes Musicales</div></div></div>
+        <div class="entry"><div class="entry-year">2022–<br>presente</div><div class="entry-content"><div class="entry-title">Tallerista — Laboratorio Sonoro: Improvisación, Escucha y Creación</div><div class="entry-sub">Becas Jóvenes por el Cambio · Laboratorio Sonoro Experimental</div></div></div>
+        <div class="entry"><div class="entry-year">2024</div><div class="entry-content"><div class="entry-title">Tallerista — Sonido desde Cero & Audio e Imagen</div><div class="entry-sub">Festival del Programa de Cine FICUC</div></div></div>
+        <div class="entry"><div class="entry-year">2024–2025</div><div class="entry-content"><div class="entry-title">Artista creador — Beca LEP de Circulación: Inmersos en la Escena</div><div class="entry-sub">IDARTES · Agrupación Resonancia Cromática</div></div></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Agrupaciones</div>
+        <div class="group-item"><strong>Resonancia Cromática</strong> <span>— Ensamble de improvisación audiovisual</span></div>
+        <div class="group-item"><strong>LHDR Dúo</strong> <span>— Dúo de improvisación con sonido e imagen en código</span></div>
+        <div class="group-item"><strong>Orquesta de Guitarras ASAB (OGASAB)</strong> <span>— Orquesta académica de guitarras</span></div>
+        <div class="group-item"><strong>Ensamble de Música Contemporánea (EMCA)</strong></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Semilleros de Investigación</div>
+        <div class="group-item"><strong>Semillero de Escena Expandida</strong> <span>— Universidad de Los Andes</span></div>
+        <div class="group-item"><strong>Semillero de Arte, Ciencia y Tecnología</strong> <span>— Universidad Javeriana</span></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Reconocimientos & Participaciones Destacadas</div>
+        <div class="rec-grid">
+          <div class="rec-item">Ganador Beca Arquitectura Sonora — BOG25 Bienal Internacional de Arte y Ciudad 2025</div>
+          <div class="rec-item">Ganador convocatoria Circulación de Música Contemporánea — Filarmónica de Bogotá / MAMBO 2025</div>
+          <div class="rec-item">Ganador convocatoria Galería Sonora — Filarmónica de Bogotá 2025 <em>(¿Cómo se mueve un cuerpo que no sabe de dónde viene?)</em></div>
+          <div class="rec-item">Artista invitado — Festival Internacional Fotosíntesis 2025, Medellín <em>(Performance audiovisual: Plasma)</em></div>
+          <div class="rec-item">Artista invitado — Encuentro de Sonidos Electrónicos, Teatro Jorge Eliécer Gaitán 2025 <em>(Resonancia Cromática)</em></div>
+          <div class="rec-item">Participante — Periferias de Escucha: Archivo de Memoria, BOG25 · Ciudad Bolívar 2025</div>
+          <div class="rec-item">Ganador Beca Jóvenes por el Cambio 2023 — Laboratorio Sonoro Guasca</div>
+          <div class="rec-item">Ganador Beca Jóvenes por el Cambio 2024 — Laboratorio Sonoro Ráquira</div>
+          <div class="rec-item">Ganador Beca LEP de Circulación: Inmersos en la Escena 2024</div>
+          <div class="rec-item">Ganador convocatoria Voltaje — Salón de Arte y Tecnología (10.ª ed.)</div>
+          <div class="rec-item">Ganador convocatoria Festival Makia Vol. II</div>
+          <div class="rec-item">Mención laureada — Tesis de pregrado, ASAB</div>
+          <div class="rec-item">Ganador convocatoria Disco ASAB (solista, trío y OGASAB)</div>
+          <div class="rec-item">Artista invitado — 9.° Festival Madre Tierra, Teatro Itinerante del Sol</div>
+          <div class="rec-item">Obra <em>Albor</em> seleccionada — Festival Este (música experimental)</div>
+          <div class="rec-item">Presentación artística — 7.° Coloquio Escuela de Posgrados, Universidad de Los Andes 2025 <em>(Dúo LHDR)</em></div>
+          <div class="rec-item">Participante — Ciclo de conferencias Pensamiento y Sonido — Fuchs Arten</div>
+          <div class="rec-item">Festival FIOGUI II y IV (2017, 2019) — Cali, Colombia</div>
+          <div class="rec-item">III Encuentro Nacional de Guitarras EIA1 (2019) — México</div>
+        </div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Formación Complementaria</div>
+        <div class="group-item">Paisajes Bio-computacionales — Laboratorio de exploración con bases de datos de sistemas biológicos, modelado computacional y espacialización especulativa · IDARTES, Plataforma Bogotá 2025</div>
+        <div class="group-item">Jornadas de Música Contemporánea 2022 — Taller de Análisis para la Interpretación de Repertorio Contemporáneo, CCMC</div>
+        <div class="group-item">4to Laboratorio Audiovisual — Unbot</div>
+        <div class="group-item">Lab. de Creación de Tecnología Musical "Do It Yourself" — IDARTES, Plataforma Bogotá</div>
+        <div class="group-item">Laboratorio Experimental SONICROMÍA — IDARTES, Plataforma Bogotá</div>
+        <div class="group-item">Taller Escapar de la Pantalla — Live Coding Cinema Bogotá, TopLap / MediaLab Cinemateca</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════ -->
+  <!-- PRINT VERSION                 -->
+  <!-- ══════════════════════════════ -->
+  <div class="print-only">
+    <div class="print-sidebar">
+      <div class="sidebar-section">
+        <div class="section-title">Contacto</div>
+        <div class="contact-item"><span class="contact-label">Teléfono</span><span class="contact-value">+57 (318) 326-9095</span></div>
+        <div class="contact-item"><span class="contact-label">Email</span><span class="contact-value">juan4.guerrero24@gmail.com</span></div>
+        <div class="contact-item"><span class="contact-label">Ubicación</span><span class="contact-value">Cll 26b #3a-45, Bogotá</span></div>
+        <div class="contact-item"><span class="contact-label">Instagram</span><span class="contact-value">@juan_david_guerrero</span></div>
+        <div class="contact-item"><span class="contact-label">Portafolio</span><span class="contact-value">canva.com (Ver portafolio)</span></div>
+        <div class="contact-item"><span class="contact-label">Soportes</span><span class="contact-value">Google Drive</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-title">Proyectos & Redes</div>
+        <div class="contact-item"><span class="contact-label">Sello</span><span class="contact-value">@bogotana_records</span></div>
+        <div class="contact-item"><span class="contact-label">Bandcamp</span><span class="contact-value">bogotana.bandcamp.com</span></div>
+        <div class="contact-item"><span class="contact-label">Festival</span><span class="contact-value">@liveactsbogota</span></div>
+        <div class="contact-item"><span class="contact-label">Colectivo</span><span class="contact-value">@lab.sonoro.experimental</span></div>
+        <div class="contact-item"><span class="contact-label">Ensamble</span><span class="contact-value">@resonanciacromatica</span></div>
+        <div class="contact-item"><span class="contact-label">Dúo</span><span class="contact-value">@lhdrduo</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-title">Referencias</div>
+        <div class="ref-item"><div class="ref-name">Isaac Guerrero</div><div class="ref-role">Country Manager Andean Region · The Orchard</div><div class="ref-phone">(320) 892-4630</div></div>
+        <div class="ref-item"><div class="ref-name">Beatriz Camargo</div><div class="ref-role">Directora de teatro y dramaturga</div><div class="ref-phone">(321) 232-3412</div></div>
+        <div class="ref-item"><div class="ref-name">Renzo Rospigliosi</div><div class="ref-role">Artista intermedial</div><div class="ref-phone">(300) 301-1919</div></div>
+        <div class="ref-item"><div class="ref-name">Hernán Darío Guzmán</div><div class="ref-role">Músico intérprete y compositor</div><div class="ref-phone">(311) 842-8579</div></div>
+      </div>
+    </div>
+    <div class="print-main">
+      <div class="main-section">
+        <div class="section-title">Educación</div>
+        <div class="entry"><div class="entry-year">2023–<br>en curso</div><div class="entry-content"><div class="entry-title">Maestría en Artes Plásticas, Electrónicas y del Tiempo <em style="font-weight:300;color:var(--text-dim)">(en curso)</em></div><div class="entry-sub">Universidad de Los Andes · Bogotá</div></div></div>
+        <div class="entry"><div class="entry-year">2017–2023</div><div class="entry-content"><div class="entry-title">Pregrado en Artes Musicales — Guitarra Acústica</div><div class="entry-sub">Universidad Distrital Francisco José de Caldas, Facultad de Artes ASAB · <em>Egresado Laureado</em></div><div class="entry-desc">Tesis: <em>"Cae en legumbres y las flojas fibras del cerebro"</em> — aproximación a rudimentos interpretativos en repertorio contemporáneo para guitarra acústica y medios electrónicos.</div></div></div>
+        <div class="entry"><div class="entry-year">–2016</div><div class="entry-content"><div class="entry-title">Bachiller Técnico en Sistemas</div><div class="entry-sub">I.E.T.A. Antonio Nariño · Villa de Leyva, Boyacá</div></div></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Experiencia Laboral, Gestión & Creación</div>
+        <div class="entry"><div class="entry-year">2024–<br>presente</div><div class="entry-content"><div class="entry-title">Co-Director — Bogotana Records</div><div class="entry-desc">Gestión editorial, curaduría y producción del sello discográfico independiente. Coordinación de lanzamientos, comunicaciones y relaciones con artistas. Manejo de distribución en plataformas digitales (Bandcamp, Spotify, entre otras).</div></div></div>
+        <div class="entry"><div class="entry-year">2026–<br>presente</div><div class="entry-content"><div class="entry-title">Co-Fundador & Productor — Live Acts Bogotá</div><div class="entry-desc">Organización y producción del festival de live acts. Coordinación de artistas, logística de escena y comunicación del evento.</div></div></div>
+        <div class="entry"><div class="entry-year">2022–<br>presente</div><div class="entry-content"><div class="entry-title">Artista Creador — Proyectos de Creación Artística</div><div class="entry-desc">Desarrollo de proyectos propios y colaborativos de performance audiovisual solista, música mixta, diseño sonoro e instalación. Incluye participaciones en festivales nacionales e internacionales, becas de creación y circulación.</div></div></div>
+        <div class="entry"><div class="entry-year">En curso</div><div class="entry-content"><div class="entry-title">Clases personalizadas de música</div><div class="entry-desc">Interpretación en guitarra acústica, gramática y armonía musical.</div></div></div>
+        <div class="entry"><div class="entry-year">2022–2023</div><div class="entry-content"><div class="entry-title">Practicante — Profesor de Guitarra</div><div class="entry-sub">Universidad Distrital ASAB — Semestre de nivelación, Proyecto Curricular de Artes Musicales</div></div></div>
+        <div class="entry"><div class="entry-year">2022–<br>presente</div><div class="entry-content"><div class="entry-title">Tallerista — Laboratorio Sonoro: Improvisación, Escucha y Creación</div><div class="entry-sub">Becas Jóvenes por el Cambio · Laboratorio Sonoro Experimental</div></div></div>
+        <div class="entry"><div class="entry-year">2024</div><div class="entry-content"><div class="entry-title">Tallerista — Sonido desde Cero & Audio e Imagen</div><div class="entry-sub">Festival del Programa de Cine FICUC</div></div></div>
+        <div class="entry"><div class="entry-year">2024–2025</div><div class="entry-content"><div class="entry-title">Artista creador — Beca LEP de Circulación: Inmersos en la Escena</div><div class="entry-sub">IDARTES · Agrupación Resonancia Cromática</div></div></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Agrupaciones</div>
+        <div class="group-item"><strong>Resonancia Cromática</strong> <span>— Ensamble de improvisación audiovisual</span></div>
+        <div class="group-item"><strong>LHDR Dúo</strong> <span>— Dúo de improvisación con sonido e imagen en código</span></div>
+        <div class="group-item"><strong>Orquesta de Guitarras ASAB (OGASAB)</strong> <span>— Orquesta académica de guitarras</span></div>
+        <div class="group-item"><strong>Ensamble de Música Contemporánea (EMCA)</strong></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Semilleros de Investigación</div>
+        <div class="group-item"><strong>Semillero de Escena Expandida</strong> <span>— Universidad de Los Andes</span></div>
+        <div class="group-item"><strong>Semillero de Arte, Ciencia y Tecnología</strong> <span>— Universidad Javeriana</span></div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Reconocimientos & Participaciones Destacadas</div>
+        <div class="rec-grid">
+          <div class="rec-item">Ganador Beca Arquitectura Sonora — BOG25 Bienal Internacional de Arte y Ciudad 2025</div>
+          <div class="rec-item">Ganador convocatoria Circulación de Música Contemporánea — Filarmónica de Bogotá / MAMBO 2025</div>
+          <div class="rec-item">Ganador convocatoria Galería Sonora — Filarmónica de Bogotá 2025 <em>(¿Cómo se mueve un cuerpo que no sabe de dónde viene?)</em></div>
+          <div class="rec-item">Artista invitado — Festival Internacional Fotosíntesis 2025, Medellín <em>(Performance audiovisual: Plasma)</em></div>
+          <div class="rec-item">Artista invitado — Encuentro de Sonidos Electrónicos, Teatro Jorge Eliécer Gaitán 2025 <em>(Resonancia Cromática)</em></div>
+          <div class="rec-item">Participante — Periferias de Escucha: Archivo de Memoria, BOG25 · Ciudad Bolívar 2025</div>
+          <div class="rec-item">Ganador Beca Jóvenes por el Cambio 2023 — Laboratorio Sonoro Guasca</div>
+          <div class="rec-item">Ganador Beca Jóvenes por el Cambio 2024 — Laboratorio Sonoro Ráquira</div>
+          <div class="rec-item">Ganador Beca LEP de Circulación: Inmersos en la Escena 2024</div>
+          <div class="rec-item">Ganador convocatoria Voltaje — Salón de Arte y Tecnología (10.ª ed.)</div>
+          <div class="rec-item">Ganador convocatoria Festival Makia Vol. II</div>
+          <div class="rec-item">Mención laureada — Tesis de pregrado, ASAB</div>
+          <div class="rec-item">Ganador convocatoria Disco ASAB (solista, trío y OGASAB)</div>
+          <div class="rec-item">Artista invitado — 9.° Festival Madre Tierra, Teatro Itinerante del Sol</div>
+          <div class="rec-item">Obra <em>Albor</em> seleccionada — Festival Este (música experimental)</div>
+          <div class="rec-item">Presentación artística — 7.° Coloquio Escuela de Posgrados, Universidad de Los Andes 2025 <em>(Dúo LHDR)</em></div>
+          <div class="rec-item">Participante — Ciclo de conferencias Pensamiento y Sonido — Fuchs Arten</div>
+          <div class="rec-item">Festival FIOGUI II y IV (2017, 2019) — Cali, Colombia</div>
+          <div class="rec-item">III Encuentro Nacional de Guitarras EIA1 (2019) — México</div>
+        </div>
+      </div>
+      <div class="main-section">
+        <div class="section-title">Formación Complementaria</div>
+        <div class="group-item">Paisajes Bio-computacionales — Laboratorio de exploración con bases de datos de sistemas biológicos, modelado computacional y espacialización especulativa · IDARTES, Plataforma Bogotá 2025</div>
+        <div class="group-item">Jornadas de Música Contemporánea 2022 — Taller de Análisis para la Interpretación de Repertorio Contemporáneo, CCMC</div>
+        <div class="group-item">4to Laboratorio Audiovisual — Unbot</div>
+        <div class="group-item">Lab. de Creación de Tecnología Musical "Do It Yourself" — IDARTES, Plataforma Bogotá</div>
+        <div class="group-item">Laboratorio Experimental SONICROMÍA — IDARTES, Plataforma Bogotá</div>
+        <div class="group-item">Taller Escapar de la Pantalla — Live Coding Cinema Bogotá, TopLap / MediaLab Cinemateca</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">Juan David Guerrero · Bogotá, Colombia · 2026</div>
+    <div class="footer-right">juan4.guerrero24@gmail.com · +57 318 326 9095</div>
+  </div>
+
+</div>
+</body>
+</html>
